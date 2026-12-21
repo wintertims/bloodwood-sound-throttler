@@ -3,6 +3,7 @@ plugins {
 }
 
 repositories {
+	mavenCentral()
 	mavenLocal()
 	maven {
 		url = 'https://repo.runelite.net'
@@ -10,11 +11,10 @@ repositories {
 			includeGroupByRegex("net\\.runelite.*")
 		}
 	}
-	mavenCentral()
 }
 
 def runeLiteVersion = 'latest.release'
-def pluginMainClass = 'com.example.ExamplePluginTest'
+def pluginMainClass = 'com.bloodwoodsoundthrottler.BloodwoodSoundThrottlerPluginTest'
 
 dependencies {
 	compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion
@@ -27,7 +27,7 @@ dependencies {
 	testImplementation group: 'net.runelite', name:'jshell', version: runeLiteVersion
 }
 
-group = 'com.example'
+group = 'com.bloodwoodsoundthrottler'
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
